@@ -15,15 +15,36 @@ A single-page professional profile documenting institutional experience across m
 
 **Prior institutional experience** spans two divisions of Pakistan's Ministry of Foreign Affairs, the United Nations Division and the Iran and Turkey Division, including contribution to Pakistan's climate policy representation at COP29 under the UNFCCC and operational support to the SCO Islamabad Summit 2024.
 
-**Qualifications:** Master of Arts in Global Development, University of East Anglia. Bachelor of Social Sciences in International Relations, Bahria University Islamabad.
+**Qualifications:** Master of Arts (MA) in Global Development, University of East Anglia, completed 22 September 2026. Bachelor of Social Sciences in International Relations, Bahria University Islamabad.
 
 **Independent publication:** The Chronicles, an interactive world history timeline at [thechronicles.live](https://thechronicles.live/).
 
 ---
 
+## Two deployments, two files: read this before editing
+
+This profile page is deployed in two places, and **the two files are deliberately not identical**:
+
+| | Personal site | The Chronicles |
+| --- | --- | --- |
+| File | `index.html` | `AboutMe.html` |
+| Host | `rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/` | `thechronicles.live/aboutme` |
+
+**All content is identical between them.** Every paragraph, figure, date, section, style rule, and the structured-data block are the same in both. Only the host-specific wrapper differs, and it differs for three reasons that are not cosmetic:
+
+1. **The `.github.io` redirect.** `AboutMe.html` opens with a script that sends any visitor on a `*.github.io` host to the matching page on `thechronicles.live`. That is correct for The Chronicles, whose old GitHub Pages address needs to forward to the custom domain. On the personal site it is destructive: the personal site **is** a `github.io` host, the script matches, and every visitor is redirected to `thechronicles.live/Chaudhry-Muhammad-Rayyan-Shahid-/`, which returns **HTTP 404**. `index.html` must never carry this script.
+
+2. **The Chronicles app block.** `AboutMe.html` links a web app manifest, four favicons, an Apple touch icon, twelve launch screens, and four scripts (`app/app.js`, `app/lang.js`, `app/consent.js`, `app/support.js`). Every one of those paths exists on `thechronicles.live` and **none of them exist in the personal site repository**, where each would return 404 on every page load. `index.html` carries a self-contained inline SVG favicon instead, so the tab still has a mark and nothing can fail to load.
+
+3. **Footer legal controls.** The Chronicles footer links `privacy.html` and exposes a cookie-settings button driven by `app/consent.js`. Neither the page nor the script exists on the personal site, so `index.html` keeps the copyright sentence and drops the two controls.
+
+**When updating:** make content changes in one file, copy them to the other, and leave the three items above alone. Do not `cp AboutMe.html index.html`.
+
+---
+
 ## Site Structure
 
-Twelve anchored sections, each addressable by URL fragment:
+Twelve anchored sections, each addressable by URL fragment, all inside a single `<main>` landmark:
 
 | Section | Anchor | Content |
 | --- | --- | --- |
@@ -33,7 +54,7 @@ Twelve anchored sections, each addressable by URL fragment:
 | Education | `#education` | Degrees in full title, module results with distinctions, placement report, academic leadership |
 | Expertise | `#expertise` | Five areas of expertise, media production, digital tools, languages |
 | Outputs | `#outputs` | Ten documented professional products, plus The Chronicles publication panel |
-| Competencies | `#competencies` | Nine core competencies mapped to supporting evidence |
+| Competencies | `#competencies` | Nine core competencies, each open on load, mapped to supporting evidence |
 | Credentials | `#credentials` | Awards, certifications, and professional training |
 | Conferences | `#conferences` | Summits, delegations, and representation record |
 | Engagement | `#engagement` | Memberships and volunteer service |
@@ -53,27 +74,31 @@ The Outputs section carries a standalone panel for The Chronicles, the author's 
 | 5,785 years | From Adam AS |
 | 1 + 8 categories | Thematic band, world regions |
 | 25 sub-categories | Across every region |
-| 730 entries | Each one sourced |
+| 800 entries and events | Each one sourced |
 | Dual calendar | Solar and lunar, BCE/CE and AH |
 | 248 languages | Fully translatable |
 
-The entry count on the live site is computed from the data at page load rather than hard-coded, so it must be read from the rendered page and not from the static HTML source, which carries a lower fallback value. When the figure changes, update it in the scope strip and in Competency 08, which are the only two places it appears.
+The entry count on the live site is computed from the data at page load rather than hard-coded, so it must be read from the rendered page and not from the static HTML source, which carries a lower fallback value. When the figure changes, update it in the scope strip, in Competency 08, and in the structured-data description, which are the three places it appears.
 
 ---
 
 ## Technical Notes
 
-**Architecture.** The site is a single self-contained `index.html` file of approximately 1.03 MB. There is no build step, no package manager, no framework, and no runtime dependency on any third-party library. Markup, styling, and behaviour are held in one document.
+**Architecture.** The site is a single self-contained `index.html` file of approximately 0.99 MB. There is no build step, no package manager, no framework, and no runtime dependency on any third-party library. Markup, styling, and behaviour are held in one document.
 
-**Assets.** Sixteen photographic and document images are embedded directly as base64 data URIs rather than served from a separate directory. This removes all relative-path risk on GitHub Pages and guarantees the file renders identically wherever it is opened, including offline and when saved locally by a recipient.
+**Assets.** Seventeen photographic and document images are embedded directly as base64 data URIs rather than served from a separate directory. The favicon is an inline SVG data URI. Nothing on the page is fetched from the repository, which removes all relative-path risk on GitHub Pages and guarantees the file renders identically wherever it is opened, including offline and when saved locally by a recipient.
 
 **Typography.** Cormorant Garamond for display typography, served from Google Fonts. Aptos for body and interface typography, with a defined fallback stack of Inter, Segoe UI, Calibri, and Arial for systems where Aptos is unavailable. If the Google Fonts request fails, the fallback stack renders the page without layout shift.
 
-**Scripts.** Two script elements. One is the inline behaviour script handling the anchor-navigation scroll engine, scroll-triggered reveals, animated statistic counters, the competencies accordion, the image lightbox, copy-to-clipboard controls, the back-to-top control, and pointer-tracked visual effects. The second is an `application/ld+json` block carrying Schema.org structured data, which executes nothing. All motion is progressive enhancement: with scripting disabled, the full content of the page remains readable.
+**Scripts.** Two script elements, neither loaded from a file. One is the inline behaviour script handling the anchor-navigation scroll engine, scroll-triggered reveals, animated statistic counters, the competencies fold control, the image lightbox, copy-to-clipboard controls, the back-to-top control, and pointer-tracked visual effects. The second is an `application/ld+json` block carrying Schema.org structured data, which executes nothing. All motion is progressive enhancement: with scripting disabled, the full content of the page remains readable, and because every competency panel is open in the markup, the evidence is readable too.
 
-**Search and social metadata.** The document declares a canonical URL, Open Graph properties including `og:url`, `og:site_name`, and `og:locale`, Twitter card properties, and a `robots` directive permitting full snippet and large image preview. The Schema.org `Person` graph records job title, employer, nationality, both degrees, languages, areas of knowledge, and `sameAs` links to LinkedIn and The Chronicles, with The Chronicles additionally described as a `WebSite` under `subjectOf`.
+**Competencies.** All nine panels are open when the page loads, so a recruiter reads the supporting record without clicking. Selecting a heading folds a panel away and selecting it again restores it. An open panel carries no height cap, so it reflows freely on rotation and on font load; the cap is applied only for the moment of the fold animation and then released. A `:has()` rule keeps paired cards in a row at equal height while all panels are open, so the grid shows no gaps.
 
-**Responsive behaviour.** The Outputs grid resolves to one column at 620px and below, two columns from 621px to 1040px, and three columns at 1041px and above. The lead output card spans the full row width in the three-column view only, so no row is left with a single orphaned card. The Chronicles scope strip resolves to four columns on desktop and two at 900px and below, and the companion-study cards stack to one column at 900px and below. A separate orientation rule restores the four-column strip and three-column cards in phone landscape, where width is ample but height is not.
+**Cross-browser fallbacks.** Shorthand `inset` is preceded by explicit `top`/`right`/`bottom`/`left`, `backdrop-filter` is preceded by `-webkit-backdrop-filter`, and `100svh` is preceded by `100vh`, so older Safari and Chrome builds render the intended layout rather than falling through.
+
+**Search and social metadata.** The document declares a canonical URL, Open Graph properties including `og:url`, `og:site_name`, and `og:locale`, Twitter card properties, a copyright meta, a licence link, and a `robots` directive permitting full snippet and large image preview. The Schema.org `Person` graph records job title, employer, nationality, both degrees with completion date, languages, areas of knowledge, and `sameAs` links to LinkedIn and The Chronicles, with The Chronicles additionally described as a `WebSite` under `subjectOf`.
+
+**Responsive behaviour.** The Outputs grid resolves to one column at 620px and below, two columns from 621px to 1040px, and three columns at 1041px and above. The lead output card spans the full row width in the three-column view only, so no row is left with a single orphaned card. The Chronicles scope strip resolves to four columns on desktop and two at 900px and below, and the companion-study table collapses to a single column at 900px and below. A separate orientation rule restores the four-column strip, the two-column study table, and the three-up feature row in phone landscape, where width is ample but height is not.
 
 **Browser support.** Current versions of Chrome, Edge, Safari, and Firefox on desktop and mobile.
 
@@ -81,13 +106,14 @@ The entry count on the live site is computed from the data at page load rather t
 
 ## Accessibility
 
-- Semantic HTML5 sectioning with a single `h1` and a coherent heading hierarchy
+- Semantic HTML5 sectioning with a single `h1`, a coherent heading hierarchy, and a single `<main>` landmark
 - `lang="en"` declared at document level
 - Skip-to-content link as the first focusable element, verified by keyboard test from a clean page load
 - Colour palette selected against WCAG AAA contrast thresholds for body text
-- `prefers-reduced-motion` respected: animation and scroll effects are suppressed for users who have requested reduced motion at the system level, and all content renders at full opacity
+- `prefers-reduced-motion` respected: animation and scroll effects are suppressed for users who have requested reduced motion, all content renders at full opacity, and the statistic counters still resolve to their final values rather than remaining at zero
 - All substantive imagery carries descriptive alternative text, including images injected into the lightbox at runtime
-- Accordion controls expose `aria-expanded`; every navigation control and every companion-study link is keyboard operable
+- Competency controls expose `aria-expanded` and reflect their true state; the scope strip carries `role="list"` and `role="listitem"`
+- Every navigation control and every companion-study link is keyboard operable
 - All external links carry `rel="noopener"`
 - Lightbox closes on the Escape key
 
@@ -100,18 +126,20 @@ The deployed file was checked in a headless Chromium browser before release. Res
 | Check | Result |
 | --- | --- |
 | JavaScript runtime errors | None |
-| Console errors | None (excluding the sandboxed font request, which resolves normally when hosted) |
+| Failed network requests | None |
 | Duplicate element IDs | None |
 | Broken in-page anchors | None |
 | Broken images | None |
 | Images missing alternative text | None |
-| External links reachable | All (LinkedIn returns its standard 999 anti-bot code; the two font 404s are `preconnect` hints, not pages) |
+| Single `h1` / single `<main>` | Yes / Yes |
+| Favicon loads without a repository file | Yes, inline SVG |
 | JSON-LD parses as valid JSON | Yes, `Person` |
 | External links without `rel="noopener"` | None |
-| Horizontal overflow at 360, 390, 414, 620, 768, 844, 900, 1024, 1040, 1041, 1180, 1280, 1440, 1920px | Zero at every width |
+| External links reachable | All (LinkedIn returns its standard 999 anti-bot code; the two font 404s are `preconnect` hints, not pages) |
+| Horizontal overflow at 320, 360, 390, 414, 620, 768, 844, 900, 1024, 1040, 1041, 1180, 1280, 1440, 1920px | Zero at every width |
 | Navigation scroll engine | Working |
-| Competencies accordion | Working |
-| Statistic counters | All resolve to their declared values |
+| Competencies: 9 of 9 open on load, fold, and unfold | Working |
+| Statistic counters, normal and reduced motion | All resolve to their declared values in both |
 | Image lightbox, open, alt text, Escape close | Working |
 | Copy-to-clipboard controls | Working |
 | Reduced-motion rendering | Working, no elements left hidden |
@@ -141,7 +169,7 @@ Because the profile is a single file, edits are made by locating the relevant se
 
 **Numeral convention.** The partner-network figure carries a plus sign (16+) and is therefore written as a numeral everywhere it appears, including running prose. Other figures appear as numerals on scannable surfaces (statistics panel, At a Glance panel, scrolling marquee, search and social metadata) and are spelled out in running prose.
 
-**Values appearing in more than one place.** The partner network figure (16+ partners across 11 countries) appears in the hero, the About narrative, the statistics panel, the At a Glance panel, the scrolling marquee, the first competency, the third focus track, and all three metadata descriptions. The funding intelligence database appears at two different counts by design: 500 entries in the current role, which is the live maintained figure, and 211 entries in the placement record, the About narrative, and the output card, which are the historical figures delivered during the placement. Do not reconcile these to a single number. The Chronicles entry count appears in the scope strip and in Competency 08.
+**Values appearing in more than one place.** The partner network figure (16+ partners across 11 countries) appears in the hero, the About narrative, the statistics panel, the At a Glance panel, the scrolling marquee, the first competency, the third focus track, and all three metadata descriptions. The funding intelligence database figure (500 entries) appears in the current role, the placement record, the About narrative, and its own output card. The Chronicles entry count (800) appears in the scope strip, in Competency 08, and in the structured-data description. The degree completion date (22 September 2026) appears in the About narrative, the Education entry, the At a Glance panel, and the structured data.
 
 Where imagery is replaced, the new asset must be encoded to base64 and substituted into the corresponding data URI to preserve the self-contained architecture.
 
@@ -166,7 +194,7 @@ Islamabad, Pakistan | Available for international assignment
 - Before Adam AS: [thechronicles.live/before_adam.html](https://thechronicles.live/before_adam.html)
 - Comparative Religion: [thechronicles.live/comparative_religion.html](https://thechronicles.live/comparative_religion.html)
 
-The same profile page is deployed to The Chronicles as `AboutMe.html`, where it is served at `thechronicles.live/aboutme`. The two files are maintained byte-identical; any change to one must be mirrored to the other in the same commit cycle. Both carry a canonical link pointing at the GitHub Pages URL, so that search engines consolidate ranking signals into a single address rather than splitting them across two identical pages.
+The same profile page is deployed to The Chronicles as `AboutMe.html`, served at `thechronicles.live/aboutme`. The two files share all content and differ only in the host-specific wrapper described near the top of this document. Both carry a canonical link pointing at the GitHub Pages URL, so that search engines consolidate ranking signals into a single address rather than splitting them across two near-identical pages.
 
 ---
 
