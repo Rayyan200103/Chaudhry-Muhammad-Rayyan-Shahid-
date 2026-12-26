@@ -11,11 +11,11 @@ Professional profile and portfolio site. Live at
 
 A single-page professional profile documenting institutional experience across multilateral diplomacy, international development, and strategic communications. The site consolidates a full record of roles, academic work, professional outputs, credentials, and conference representation into one continuous document intended for recruiters, selection panels, and institutional contacts.
 
-**Current position:** Partnerships and Communications Coordinator at MANGOma, a UK-registered international development charitable organisation, coordinating a 16+ partner NGO network across 11 countries in Sub-Saharan Africa, South Asia, Latin America, and Europe. The role continues from a Development Work Placement at the same organisation.
+**Current position:** Partnerships and Communications Coordinator at maNGOma, a UK-registered international development charity (no. 1169841), coordinating a network of 21 partner organisations across 14 countries in Sub-Saharan Africa, South Asia, Latin America, and Europe. The role continues from a Development Work Placement at the same organisation.
 
 **Prior institutional experience** spans two divisions of Pakistan's Ministry of Foreign Affairs, the United Nations Division and the Iran and Turkey Division, including contribution to Pakistan's climate policy representation at COP29 under the UNFCCC and operational support to the SCO Islamabad Summit 2024.
 
-**Qualifications:** Master of Arts (MA) in Global Development, University of East Anglia, completed 22 September 2026. Bachelor of Social Sciences in International Relations, Bahria University Islamabad.
+**Qualifications:** Master of Arts (MA) in Global Development, University of East Anglia, completed 22 September 2026, award confirmed 4 December 2026 (final GPA 3.75 / 4.25). Bachelor of Social Sciences in International Relations, Bahria University, Islamabad Campus (CGPA 3.34 / 4.00).
 
 **Independent publication:** The Chronicles, an interactive world history timeline at [thechronicles.live](https://thechronicles.live/).
 
@@ -65,7 +65,7 @@ Twelve anchored sections, each addressable by URL fragment, all inside a single 
 
 ## The Chronicles Panel
 
-The Outputs section carries a standalone panel for The Chronicles, the author's independent research publication. The panel holds a scope strip of eight figures, a sectioned table of linked companion studies (Before Adam, Comparative Religion), a three-up platform feature row (248 languages, Ask Rayyan, Engagement Tracker), a specification list, a provenance line, and a direct contact block. Every figure in the strip is taken from the live publication, not estimated:
+The Outputs section carries a standalone panel for The Chronicles, the author's independent research publication. The panel holds a scope strip of eight figures, a sectioned table of linked companion studies (Before Adam, Adam's Lineage, Comparative Religion), a three-up platform feature row (248 languages, Ask Rayyan, Engagement Tracker), a specification list, a provenance line, and a direct contact block. Every figure in the strip is taken from the live publication, not estimated:
 
 | Figure | Meaning |
 | --- | --- |
@@ -84,17 +84,19 @@ The entry count on the live site is computed from the data at page load rather t
 
 ## Technical Notes
 
-**Architecture.** The site is a single self-contained `index.html` file of approximately 0.99 MB. There is no build step, no package manager, no framework, and no runtime dependency on any third-party library. Markup, styling, and behaviour are held in one document.
+**Architecture.** The site is a single self-contained `index.html` file of approximately 1.02 MB. There is no build step, no package manager, no framework, and no runtime dependency on any third-party library. Markup, styling, and behaviour are held in one document.
 
 **Assets.** Seventeen photographic and document images are embedded directly as base64 data URIs rather than served from a separate directory. The favicon is an inline SVG data URI. Nothing on the page is fetched from the repository, which removes all relative-path risk on GitHub Pages and guarantees the file renders identically wherever it is opened, including offline and when saved locally by a recipient.
 
 **Typography.** Cormorant Garamond for display typography, served from Google Fonts. Aptos for body and interface typography, with a defined fallback stack of Inter, Segoe UI, Calibri, and Arial for systems where Aptos is unavailable. If the Google Fonts request fails, the fallback stack renders the page without layout shift.
 
-**Scripts.** Two script elements, neither loaded from a file. One is the inline behaviour script handling the anchor-navigation scroll engine, scroll-triggered reveals, animated statistic counters, the competencies fold control, the image lightbox, copy-to-clipboard controls, the back-to-top control, and pointer-tracked visual effects. The second is an `application/ld+json` block carrying Schema.org structured data, which executes nothing. All motion is progressive enhancement: with scripting disabled, the full content of the page remains readable, and because every competency panel is open in the markup, the evidence is readable too.
+**Scripts.** Three script elements, neither loaded from a file. One is the inline behaviour script handling the anchor-navigation scroll engine, scroll-triggered reveals, animated statistic counters, the competencies fold control, the image lightbox, copy-to-clipboard controls, the back-to-top control, and pointer-tracked visual effects. Another is the smooth-scrolling script described below, and the third is an `application/ld+json` block carrying Schema.org structured data, which executes nothing. All motion is progressive enhancement: with scripting disabled, the full content of the page remains readable, and because every competency panel is open in the markup, the evidence is readable too.
 
 **Competencies.** All nine panels are open when the page loads, so a recruiter reads the supporting record without clicking. Selecting a heading folds a panel away and selecting it again restores it. An open panel carries no height cap, so it reflows freely on rotation and on font load; the cap is applied only for the moment of the fold animation and then released. A `:has()` rule keeps paired cards in a row at equal height while all panels are open, so the grid shows no gaps.
 
-**Cross-browser fallbacks.** Shorthand `inset` is preceded by explicit `top`/`right`/`bottom`/`left`, `backdrop-filter` is preceded by `-webkit-backdrop-filter`, and `100svh` is preceded by `100vh`, so older Safari and Chrome builds render the intended layout rather than falling through.
+**Cross-browser fallbacks.** Shorthand `inset` is preceded by explicit `top`/`right`/`bottom`/`left`, and `100svh` is preceded by `100vh`, so older Safari and Chrome builds render the intended layout rather than falling through.
+
+**Smooth scrolling.** A small script in the document head (`window.CHXSmooth`, shared with The Chronicles) holds every ornament still while the page is being scrolled, runs ornaments only while they are on the screen, and keeps section positions instead of measuring them on each step. No live blur (`backdrop-filter`) is used.
 
 **Search and social metadata.** The document declares a canonical URL, Open Graph properties including `og:url`, `og:site_name`, and `og:locale`, Twitter card properties, a copyright meta, a licence link, and a `robots` directive permitting full snippet and large image preview. The Schema.org `Person` graph records job title, employer, nationality, both degrees with completion date, languages, areas of knowledge, and `sameAs` links to LinkedIn and The Chronicles, with The Chronicles additionally described as a `WebSite` under `subjectOf`.
 
@@ -167,9 +169,9 @@ No pipeline, no dependency installation, and no local server are required. The f
 
 Because the profile is a single file, edits are made by locating the relevant section and amending it in place. Content sections are demarcated by their anchor identifiers, listed in the table above. Styling is centralised in the document head, so palette or typographic changes propagate across the whole page from one location.
 
-**Numeral convention.** The partner-network figure carries a plus sign (16+) and is therefore written as a numeral everywhere it appears, including running prose. Other figures appear as numerals on scannable surfaces (statistics panel, At a Glance panel, scrolling marquee, search and social metadata) and are spelled out in running prose.
+**Numeral convention.** The partner figures (21 organisations, 14 countries) and the database figure (700) are written as numerals everywhere they appear, including running prose. Other figures appear as numerals on scannable surfaces (statistics panel, At a Glance panel, scrolling marquee, search and social metadata) and are spelled out in running prose.
 
-**Values appearing in more than one place.** The partner network figure (16+ partners across 11 countries) appears in the hero, the About narrative, the statistics panel, the At a Glance panel, the scrolling marquee, the first competency, the third focus track, and all three metadata descriptions. The funding intelligence database figure (500 entries) appears in the current role, the placement record, the About narrative, and its own output card. The Chronicles entry count (800) appears in the scope strip, in Competency 08, and in the structured-data description. The degree completion date (22 September 2026) appears in the About narrative, the Education entry, the At a Glance panel, and the structured data.
+**Values appearing in more than one place.** The partner network figure (21 partner organisations across 14 countries) appears in the hero, the About narrative, the statistics panel, the At a Glance panel, the scrolling marquee, the current post, the first competency, the third focus track, and all three metadata descriptions. The funding intelligence database figure (700 funders and donors) appears in the current role, the placement record, the About narrative, the eighth competency, and its own output card. The number of countries engaged at the Ministry (sixteen) appears in the About narrative, the statistics panel, the United Nations Division entry, and the first competency. The Chronicles entry count (800) appears in the scope strip, in Competency 08, and in the structured-data description. The degree completion date (22 September 2026) and award confirmation (4 December 2026) appear in the About narrative, the Education entry, the At a Glance panel, and the structured data.
 
 Where imagery is replaced, the new asset must be encoded to base64 and substituted into the corresponding data URI to preserve the self-contained architecture.
 
@@ -192,6 +194,7 @@ Islamabad, Pakistan | Available for international assignment
 - Timeline: [thechronicles.live](https://thechronicles.live/)
 - Reader features: 248 languages, Ask Rayyan corpus search, Engagement Tracker, installable as an app
 - Before Adam AS: [thechronicles.live/before_adam.html](https://thechronicles.live/before_adam.html)
+- Adam's Lineage: [thechronicles.live/adam_hawwa_lineage.html](https://thechronicles.live/adam_hawwa_lineage.html)
 - Comparative Religion: [thechronicles.live/comparative_religion.html](https://thechronicles.live/comparative_religion.html)
 
 The same profile page is deployed to The Chronicles as `AboutMe.html`, served at `thechronicles.live/aboutme`. The two files share all content and differ only in the host-specific wrapper described near the top of this document. Both carry a canonical link pointing at the GitHub Pages URL, so that search engines consolidate ranking signals into a single address rather than splitting them across two near-identical pages.
